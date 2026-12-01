@@ -48,17 +48,40 @@ free account). There is nothing to paste.
 
 ## What it sends
 
-The plugin itself sends nothing: it is two skills, which are text. The connector you add is
-what talks to Tiniest Cloud at `app.tiniest.cloud`, and only when Claude calls one of its tools
-on your behalf:
+The plugin is two skills, which are text: it has no code of its own and stores nothing. The
+connector you add is what talks to Tiniest Cloud at `app.tiniest.cloud`, and only when Claude
+calls one of its tools on your behalf.
 
-- the files of an app you ask Claude to deploy;
-- the email addresses of people you share an app with;
-- entries you ask Claude to write to an app's saved data, and the details of any API connection
-  or scheduled job you set up.
+**On your machine.** Where Claude has a shell (Claude Code), the skills have it build a project
+there with ordinary commands, under your usual permission settings: `npm create
+@tiniestcloud@latest` to start one, `npm install` and `npm run build`, then `zip` and `curl` to
+send a large build as one zip to the upload address Tiniest Cloud gives. On claude.ai and the
+desktop app nothing runs on your machine.
 
-Reading tools send only the name of the app and what to look up. The plugin stores nothing and
-runs no code on your machine, and the server is hosted.
+**Sent to Tiniest Cloud:**
+
+- the files of a project you ask Claude to deploy, or that one zip;
+- the email addresses of people you share a project with, and who may open it;
+- entries you ask Claude to write to a project's saved data (a write replaces the entry's whole
+  value);
+- the settings of an API connection, scheduled job or webhook you set up (never an API key: you
+  add keys in Tiniest Cloud itself);
+- the input of a backend function or job you ask Claude to run, which then writes whatever it
+  writes;
+- a domain name, an icon or a prompt you ask Claude to save;
+- a project's name and the setting to change, for the tools that publish an earlier version
+  again, take a project offline, move it to a space or change its data mode or AI quality;
+- a project's name for `modernize_app`, which has Tiniest Cloud's AI model rewrite that
+  project's deployed code into a new version (the previous one stays restorable).
+
+**Brought back into your conversation with Claude:** what the reading tools look up — a
+project's saved data, its source code, its logs and builds, your projects and spaces and who is
+in them. `preview_app` returns a one-time link that opens a project already signed in as you,
+valid for 15 minutes. `create_app_key` returns the new key in its reply unless it is made in the
+card, where only you see it.
+
+No tool deletes a project, an entry, a connection, a domain, a job, a webhook or a key; you do
+that in the Tiniest Cloud dashboard. The server is hosted.
 
 ## Privacy and support
 
