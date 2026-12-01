@@ -1,7 +1,7 @@
 {
   "name": "tiniest-cloud",
   "displayName": "Tiniest Cloud",
-  "version": "1.0.20",
+  "version": "1.0.21",
   "description": "Build and put unlimited apps, websites, dashboards and reports online, free and secure, right from Claude with the Tiniest Cloud connector. Each one comes with sign-in, a database, realtime, push notifications, scheduled jobs and AI built in, with no server to set up.",
   "author": {
     "name": "Tiniest Cloud",
@@ -9,6 +9,7 @@
     "url": "https://tiniest.cloud"
   },
   "homepage": "https://tiniest.cloud",
+  "icon": ".claude-plugin/icon.png",
   "privacyPolicyUrl": "https://tiniest.cloud/privacy",
   "repository": "https://github.com/mohamedyameen/tiniest-cloud-claude",
   "license": "MIT",
