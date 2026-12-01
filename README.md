@@ -16,8 +16,8 @@ This plugin adds two skills:
   dashboards, presentations and forms. When you have design standards of your own (a design
   system, components, a brand guide), those come first.
 
-The tools come from the **Tiniest Cloud connector** (`https://app.tiniest.cloud/mcp`), which you
-add once (see Install). With it, Claude can deploy an app and get a live URL, save a draft and
+The tools come from the **Tiniest Cloud connector** in the Claude directory, which you add once
+(see Install). With it, Claude can deploy an app and get a live URL, save a draft and
 look at it before it goes live, take an app offline without deleting it, share an app by email,
 roll back to an earlier version, connect a third-party API without putting its key in the page,
 let an app take payments into your own Stripe or Razorpay account, schedule recurring work, put
@@ -26,19 +26,16 @@ an app on your own domain, and read or change the data an app has saved.
 ## Install
 
 **Claude (web, desktop, mobile and Cowork):** open Customize → Plugins → Discover, find
-*Tiniest Cloud* and add it. Then add the connector with
-[this link](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Tiniest%20Cloud&connectorUrl=https%3A%2F%2Fapp.tiniest.cloud%2Fmcp), which opens Customize → Connectors with the name and address filled in
-(or choose Add custom connector and enter `https://app.tiniest.cloud/mcp`).
+*Tiniest Cloud* and add it. Then add the **Tiniest Cloud** connector from the Claude directory,
+in Customize → Connectors.
 
 **Claude Code:**
 
     /plugin marketplace add mohamedyameen/tiniest-cloud-claude
     /plugin install tiniest-cloud@tiniest-cloud
 
-A connector added on claude.ai also reaches Claude Code signed in to the same account. To add it
-in Claude Code alone:
-
-    claude mcp add --transport http tiniest-cloud https://app.tiniest.cloud/mcp
+The Tiniest Cloud connector added on claude.ai also reaches Claude Code signed in to the same
+account.
 
 The first time Claude uses a Tiniest Cloud tool, your browser opens to sign in (or create a
 free account). There is nothing to paste.

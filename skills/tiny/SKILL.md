@@ -21,9 +21,9 @@ for another service's API, `jobs` for scheduled work). Before designing, call it
 `design`, `app`, `website`, `dashboard`, `presentation` or `form` — for how that kind of
 thing should look.
 
-The tools (`tiny_guide`, `deploy` and the rest) come from the Tiniest Cloud connector, which the
-person adds once. If they are missing, give the person this link to add it: https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Tiniest%20Cloud&connectorUrl=https%3A%2F%2Fapp.tiniest.cloud%2Fmcp
-(in Claude Code, `claude mcp add --transport http tiniest-cloud https://app.tiniest.cloud/mcp`).
+The tools (`tiny_guide`, `deploy` and the rest) come from the Tiniest Cloud connector in the
+Claude directory, which the person adds once. If they are missing, tell the person to add the
+Tiniest Cloud connector from the Claude directory, in Customize → Connectors.
 
 Name an app by its short name (`notes`) or its full one (`notes--acme`). Work on the app the
 person means; call `list_apps` only when they ask what they have, or with `search` to find one.
@@ -752,7 +752,7 @@ resolved, so no rule can grant one user's data to another.
 
 ## Deploying
 
-Through the Tiniest Cloud MCP server:
+Through the Tiniest Cloud connector:
 
 - `get_starter(kind)` — a starter project to build from (above)
 - `deploy(slug, files)` — creates the app on first use; every deploy is a new version
@@ -1325,9 +1325,6 @@ output. A deployment that has not switched functions on answers `tiny.call` with
 
 ---
 
-Deployment needs the Tiniest Cloud connector, which the person adds once. On claude.ai or the
-Claude desktop app, this link opens Customize → Connectors with it filled in: https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Tiniest%20Cloud&connectorUrl=https%3A%2F%2Fapp.tiniest.cloud%2Fmcp
-(or Add custom connector with the address https://app.tiniest.cloud/mcp). A connector added
-there also reaches Claude Code signed in to the same account; Claude Code can also add it with
-`claude mcp add --transport http tiniest-cloud https://app.tiniest.cloud/mcp`. Signing in
-happens in the browser; there is no key to type.
+Deployment needs the Tiniest Cloud connector from the Claude directory, which the person adds
+once in Customize → Connectors on claude.ai or the Claude desktop app. It also reaches Claude
+Code signed in to the same account. Signing in happens in the browser; there is no key to type.
