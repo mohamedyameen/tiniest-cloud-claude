@@ -16,8 +16,8 @@ This plugin adds two skills:
   dashboards, presentations and forms. When you have design standards of your own (a design
   system, components, a brand guide), those come first.
 
-The tools come from the **Tiniest Cloud connector** in the Claude directory, which you add once
-(see Install). With it, Claude can deploy an app and get a live URL, save a draft and
+It also adds the **Tiniest Cloud connector**, the same one as in the Claude directory, which
+is where the tools come from. With it, Claude can deploy an app and get a live URL, save a draft and
 look at it before it goes live, take an app offline without deleting it, share an app by email,
 roll back to an earlier version, connect a third-party API without putting its key in the page,
 let an app take payments into your own Stripe or Razorpay account, schedule recurring work, put
@@ -26,16 +26,14 @@ an app on your own domain, and read or change the data an app has saved.
 ## Install
 
 **Claude (web, desktop, mobile and Cowork):** open Customize → Plugins → Discover, find
-*Tiniest Cloud* and add it. Then add the **Tiniest Cloud** connector from the Claude directory,
-in Customize → Connectors.
+*Tiniest Cloud* and add it. That adds the skills and the **Tiniest Cloud** connector together.
 
 **Claude Code:**
 
     /plugin marketplace add mohamedyameen/tiniest-cloud-claude
     /plugin install tiniest-cloud@tiniest-cloud
 
-The Tiniest Cloud connector added on claude.ai also reaches Claude Code signed in to the same
-account.
+The Tiniest Cloud connector also reaches Claude Code signed in to the same account.
 
 The first time Claude uses a Tiniest Cloud tool, your browser opens to sign in (or create a
 free account). There is nothing to paste.
@@ -48,9 +46,10 @@ free account). There is nothing to paste.
 
 ## What it sends
 
-The plugin is two skills, which are text: it has no code of its own and stores nothing. The
-connector you add is what talks to Tiniest Cloud at `app.tiniest.cloud`, and only when Claude
-calls one of its tools on your behalf.
+The plugin is two skills, which are text, and the connector's address: it has no code of its
+own and stores nothing. The connector is what talks to Tiniest Cloud at `app.tiniest.cloud`,
+and only when Claude calls one of its tools on your behalf. It signs in through your browser;
+the plugin reads no keys, environment variables or files.
 
 **On your machine.** Where Claude has a shell (Claude Code), the skills have it build a project
 there with ordinary commands, under your usual permission settings: `npm create
