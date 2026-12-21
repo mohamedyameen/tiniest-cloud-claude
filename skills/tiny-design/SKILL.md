@@ -91,7 +91,8 @@ at the top while the page scrolls, so people can always move around without scro
 see-through over the content) and its bottom border. Keep it short — about 56–64px, one row
 on a phone, where an app's screens move to the bottom bar — so it doesn't eat the screen. A
 sidebar stays put the same way (`sticky top-0 h-svh`), and a detail pane beside a long list
-scrolls on its own.
+scrolls on its own. On a phone, what stays put is the top bar and any tabs, never the screen's
+title block (below).
 **Switching the theme crossfades.** Change light and dark only through the starter's
 `setTheme` (src/lib/theme.ts), never by toggling the class yourself: it fades the whole page
 from one theme to the other in 300ms and remembers the choice.
@@ -186,6 +187,11 @@ movement feels like the same hand made it.
 none` on `html` and `body`), so pulling past the top or bottom doesn't drag the header and
 bars with it; a website reading like a document may keep it.
 
+**On a phone, an app looks like the phone's own apps** (iOS's navigation bar, Android's top app
+bar): one top bar per screen that its large title scrolls into, its actions as icons only in the
+top right with the account last, and the status bar, notch and home indicator respected. The
+app playbook (app.md) has the details; the app starter does it.
+
 **Light and dark, both designed** — unless their standards settle it otherwise. Give people a
 light / dark / match-device switch, somewhere visible and styled to fit: the app starter includes one (`src/components/theme-toggle.tsx`,
 remembered on the device in a cookie); if the project has none, add one the same way — a cookie,
@@ -207,14 +213,13 @@ secondary actions fold into a "more" menu. Check each control at 375px, not only
 two to five main screens moves them out of the header into a navigation bar fixed to the
 bottom, in reach of a thumb: an icon over a short label for each, the current one clearly
 marked (the accent behind its icon), a solid background, a border on top and the phone's safe
-area below. The header becomes one row — name or logo, theme switch, account. Publish the
+area below. The header becomes the screen's top bar (above). Publish the
 bar's height (`--nav-h`, 0 from `sm` up) so the page pads its bottom by it and anything else
 pinned to the bottom (a form's submit bar, a detail's actions, toasts) sits above it, never
 under it. More than five screens: four in the bar and "More". A website keeps a menu in its
-header instead. A detail screen on a phone (one item opened from a list) keeps its way back
-pinned just under the header while it scrolls — a slim bar reading "← ‹the list's name›" — and
-its actions in a bar of their own pinned at the bottom, above the navigation, never scrolled out
-of reach.
+header instead. On a detail screen (one item opened from a list) the top bar is the way back: a
+back chevron on its left to the list, never a second bar under it; actions that need words
+(Save, Approve) sit in a bar pinned at the bottom, above the navigation.
 
 **Words are part of the design.** Short, plain, active; a button says what it does ("Save
 expense", not "Submit"); an error says what to do next; an empty state invites the first action.
@@ -323,9 +328,12 @@ apps never come out the same. Every font here is on npm as `@fontsource/<name>` 
 - Filters, tabs and pages live in the URL, so a link opens the same view.
 - It works at 375px wide with 44px touch targets and no sideways scroll; at least 20px of
   padding at the phone's edges; an app's screens in a bottom navigation bar on a phone, with
-  every other bottom bar above it; a detail screen keeps its way back and its actions pinned.
+  every other bottom bar above it; a detail screen's top bar is its way back, its actions pinned.
 - The header stays at the top while the page scrolls, on a laptop and a phone, with a solid
   background; a long list's search (and filters, where there's room) stays pinned under it.
+- On a phone: no app name in the top bar; each screen's large title scrolls into it; its actions
+  are icons only, top right, the account last; the status bar takes the page's colour and the
+  bars clear the home indicator (viewport-fit=cover, safe areas, theme-color).
 - The header's logo and last action line up with the page's edges, and nothing in it squeezes
   at a tablet's width (768px).
 - Screens are built from components (the starter's and the app's own), with no bare

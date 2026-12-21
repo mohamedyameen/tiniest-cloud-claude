@@ -35,11 +35,21 @@ phone-width column for the screens that are one task; anywhere else it reads as 
   add to it — not a welcome page. An empty state explains the first step and offers the button.
 - **Navigation that fits the size.** Two or three areas: tabs in the header on a laptop. Four
   or more: a sidebar. On a phone, either becomes a bottom navigation bar (five items at most),
-  and the header shrinks to one row. Keep the app's name or logo, the theme switch and the
-  account at the edges. The header stays pinned at the top while the page scrolls
-  (`sticky top-0`, solid background).
+  and the header becomes each screen's top bar: its title (shown once the large title has
+  scrolled under it), its actions as icons and the account. From 640px keep the app's name or
+  logo, the theme switch and the account at the edges. The header stays pinned at the top while
+  the page scrolls (`sticky top-0`, solid background).
+- **On a phone, like the phone's own apps** (iOS's navigation bar, Android's top app bar). No
+  app name: each screen opens on its large title, which scrolls away into the top bar, shown
+  there small and centred (`PageHeader`); only the bar and any tabs or search stay pinned. The
+  screen's actions are icons only in the bar's top right, 44px targets with 20px icons, at most
+  two, then the account (which holds the theme); a choice is one icon with a menu (`BarMenu`).
+  `viewport-fit=cover` and `env(safe-area-inset-*)` clear the home indicator and notch; a
+  `theme-color` meta at the page's background, in step with the theme, colours the status bar
+  (style `default`, never `black-translucent`); no tap flash, no callout on held controls,
+  fields at 16px or more.
 - **Built from components.** A screen is composed, not written out: the starter's Button,
-  Input and Card (src/components/ui), its AppHeader, SearchField and
+  Input and Card (src/components/ui), its AppHeader, PageHeader, SearchField and
   FilterChips (src/components), and a component of the app's own for anything drawn more than
   once (a product card, a list row, a stat tile). Styled with Tailwind classes and the theme's
   colours on those components, never a stylesheet of `.card` and `.hero` rules, nor one
@@ -57,8 +67,8 @@ phone-width column for the screens that are one task; anywhere else it reads as 
   on a phone; anything longer on its own page. Save shows progress and then the result in place.
 - **Detail.** A header with the title, status and actions; the content; then activity — who
   created it and when (`created_by`, `mine`, `created_at`), shown as "You · 2 hours ago".
-  On a phone the way back stays pinned under the header and the actions sit in their own bar
-  pinned above the bottom navigation.
+  On a phone the top bar is its way back (a chevron on the left) and its actions with words sit in
+  a bar pinned above the bottom navigation.
 - **Deleting.** Reversible actions get an Undo in a toast instead of a confirmation; only what
   cannot be undone asks first, in words that name the thing.
 

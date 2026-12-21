@@ -189,7 +189,8 @@ at the top while the page scrolls, so people can always move around without scro
 see-through over the content) and its bottom border. Keep it short — about 56–64px, one row
 on a phone, where an app's screens move to the bottom bar — so it doesn't eat the screen. A
 sidebar stays put the same way (`sticky top-0 h-svh`), and a detail pane beside a long list
-scrolls on its own.
+scrolls on its own. On a phone, what stays put is the top bar and any tabs, never the screen's
+title block (below).
 **Switching the theme crossfades.** Change light and dark only through the starter's
 `setTheme` (src/lib/theme.ts), never by toggling the class yourself: it fades the whole page
 from one theme to the other in 300ms and remembers the choice.
@@ -284,6 +285,11 @@ movement feels like the same hand made it.
 none` on `html` and `body`), so pulling past the top or bottom doesn't drag the header and
 bars with it; a website reading like a document may keep it.
 
+**On a phone, an app looks like the phone's own apps** (iOS's navigation bar, Android's top app
+bar): one top bar per screen that its large title scrolls into, its actions as icons only in the
+top right with the account last, and the status bar, notch and home indicator respected. The
+app playbook (app.md) has the details; the app starter does it.
+
 **Light and dark, both designed** — unless their standards settle it otherwise. Give people a
 light / dark / match-device switch, somewhere visible and styled to fit: the app starter includes one (`src/components/theme-toggle.tsx`,
 remembered on the device in a cookie); if the project has none, add one the same way — a cookie,
@@ -305,14 +311,13 @@ secondary actions fold into a "more" menu. Check each control at 375px, not only
 two to five main screens moves them out of the header into a navigation bar fixed to the
 bottom, in reach of a thumb: an icon over a short label for each, the current one clearly
 marked (the accent behind its icon), a solid background, a border on top and the phone's safe
-area below. The header becomes one row — name or logo, theme switch, account. Publish the
+area below. The header becomes the screen's top bar (above). Publish the
 bar's height (`--nav-h`, 0 from `sm` up) so the page pads its bottom by it and anything else
 pinned to the bottom (a form's submit bar, a detail's actions, toasts) sits above it, never
 under it. More than five screens: four in the bar and "More". A website keeps a menu in its
-header instead. A detail screen on a phone (one item opened from a list) keeps its way back
-pinned just under the header while it scrolls — a slim bar reading "← ‹the list's name›" — and
-its actions in a bar of their own pinned at the bottom, above the navigation, never scrolled out
-of reach.
+header instead. On a detail screen (one item opened from a list) the top bar is the way back: a
+back chevron on its left to the list, never a second bar under it; actions that need words
+(Save, Approve) sit in a bar pinned at the bottom, above the navigation.
 
 **Words are part of the design.** Short, plain, active; a button says what it does ("Save
 expense", not "Submit"); an error says what to do next; an empty state invites the first action.
@@ -658,9 +663,15 @@ A file never goes in tiny.db. Store the bytes with tiny.files and keep the id in
     await tiny.db.set("expense:" + id, { amount, photo: photo.id });
 
     img.src = tiny.files.url(expense.photo);                     // also <video src>, <audio src>, <a href>
+    thumb.src = tiny.files.url(expense.photo, { width: 320 });   // a smaller copy, for lists and grids
     await tiny.files.delete(expense.photo);                      // when the record goes
 
     await tiny.files.put(file, { onProgress: (pct) => (bar.value = pct) });   // 0–100, for big files
+
+- A photo an <img> shows is resized for the screen on the way (at most 1920 px wide, WebP), so
+  a 5 MB phone photo loads as a fraction of that. `{ width }` asks for a smaller copy: 160,
+  320, 640, 960, 1280 or 1920 px (others round up). A link, a download or a fetch() gets the
+  original. Never resize in the browser just to display a photo.
 
 - What it takes, decided by the bytes, not the name: images (JPEG, PNG, WebP, GIF), video (MP4,
   MOV, WebM), audio (MP3, M4A, AAC, WAV, OGG, FLAC, WebM), PDF, plain text and CSV, and Word,
@@ -840,11 +851,22 @@ refused — build it, then deploy the output.
 Every deployed app can be installed to the dock / home screen. Add this to the `<head>`
 of index.html — the platform serves all referenced files automatically, don't create them:
 
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="apple-touch-icon" href="/_pwa/apple-touch-icon.png">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");</script>
+
+Installed, it opens like the phone's own apps, so lay it out as one: `viewport-fit=cover` lets
+it reach the screen's edges, and `env(safe-area-inset-bottom)` (and `-left`/`-right`) keeps
+its bottom bar and sides clear of the home indicator and the notch. Set `theme-color` to the
+page's background and change it with the theme (the app starter's src/lib/theme.ts does), so the
+status bar is the app's own colour in light and dark; keep the status bar style `default`
+(`black-translucent` makes its text white over a light page). The generated manifest takes the
+page colour your stylesheet sets as `--background` for the splash screen.
 
 Use the paths exactly as shown (the app starter already has them). To customise, ship your own root `icon-192.png` /
 `icon-512.png` / `apple-touch-icon.png` (picked up automatically), or a root
